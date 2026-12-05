@@ -1,0 +1,22 @@
+<%- include("partials/header", { title: "Фильм қосу — CINEVERSE" }) %>
+<section class="page-heading">
+  <p class="eyebrow">КАТАЛОГТЫ ТОЛЫҚТЫРУ</p><h1>Жаңа фильм қосу</h1>
+  <p class="muted">Фильм туралы ақпаратты толтыр. Міндетті өрістерді бос қалдырма.</p>
+</section>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+<form class="form-panel" action="/movies" method="POST">
+  <div class="form-grid">
+    <label>Фильм атауы *<input name="title" required maxlength="150" value="<%= movie?.title || '' %>" placeholder="Мысалы, Interstellar"></label>
+    <label>Шыққан жылы *<input name="releaseYear" type="number" min="1888" max="<%= new Date().getFullYear() %>" required value="<%= movie?.releaseYear || '' %>"></label>
+    <label>Ұзақтығы (минут) *<input name="duration" type="number" min="1" required value="<%= movie?.duration || '' %>"></label>
+    <label>Елі *<input name="country" required value="<%= movie?.country || '' %>" placeholder="АҚШ"></label>
+    <label>Рейтинг (0–10) *<input name="rating" type="number" min="0" max="10" step="0.1" required value="<%= movie?.rating || '' %>"></label>
+    <label>Постер URL<input name="posterUrl" type="url" value="<%= movie?.posterUrl || '' %>" placeholder="https://..."></label>
+    <label class="full">Сипаттамасы *<textarea name="description" required minlength="5" rows="4" placeholder="Фильм туралы қысқаша ақпарат"><%= movie?.description || '' %></textarea></label>
+    <label>Жанр<select name="genreIds" multiple size="4"><% genres.forEach(g => { %><option value="<%= g._id %>"><%= g.name %></option><% }) %></select><small>Бірнеше жанр таңдау үшін Ctrl пернесін бас.</small></label>
+    <label>Актерлер<select name="actorIds" multiple size="4"><% actors.forEach(a => { %><option value="<%= a._id %>"><%= a.fullName %></option><% }) %></select><small>Бірнеше актер таңдауға болады.</small></label>
+    <label class="full">Режиссер<select name="directorId"><option value="">Таңдалмаған</option><% directors.forEach(d => { %><option value="<%= d._id %>"><%= d.fullName %></option><% }) %></select></label>
+  </div>
+  <div class="form-actions"><a class="button button-ghost" href="/">Артқа</a><button class="button" type="submit">Фильмді сақтау ↗</button></div>
+</form>
+<%- include("partials/footer") %>

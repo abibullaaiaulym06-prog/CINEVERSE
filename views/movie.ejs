@@ -1,0 +1,58 @@
+<%- include("partials/header", { title: movie.title + " — CINEVERSE" }) %>
+<a class="back-link" href="/">← Каталогқа оралу</a>
+<section class="detail-layout">
+  <div class="detail-poster">
+    <% if (movie.posterUrl) { %><img src="<%= movie.posterUrl %>" alt="<%= movie.title %> постері"><% } else { %><div class="poster-placeholder">CINE<br>VERSE</div><% } %>
+  </div>
+  <div class="detail-copy">
+    <p class="eyebrow">ФИЛЬМ ТУРАЛЫ ТОЛЫҚ АҚПАРАТ</p>
+    <h1><%= movie.title %></h1>
+    <div class="detail-meta"><span><%= movie.releaseYear %></span><span><%= movie.duration %> мин</span><span><%= movie.country %></span><span class="rating">★ <%= Number(movie.rating).toFixed(1) %>/10</span></div>
+    <p class="detail-description"><%= movie.description %></p>
+    <div class="detail-row"><b>Жанрлар</b><div class="tags"><% (movie.genreIds || []).forEach(g => { %><span><%= g.name %></span><% }) %><% if (!movie.genreIds?.length) { %><span>Көрсетілмеген</span><% } %></div></div>
+    <div class="detail-row"><b>Режиссер</b><span><%= movie.directorId?.fullName || "Көрсетілмеген" %></span></div>
+    <div class="detail-row"><b>Актерлер</b><span><%= (movie.actorIds || []).map(a => a.fullName).join(", ") || "Көрсетілмеген" %></span></div>
+    <div class="detail-actions">
+      <a class="button" href="/api/movies/<%= movie._id %>">JSON API ↗</a>
+      <a class="button button-ghost" href="/api/movies/<%= movie._id %>/xml">XML ↗</a>
+      <form action="/movies/<%= movie._id %>/delete" method="POST" onsubmit="return confirm('Фильмді жоюға сенімдісің бе?')"><button class="button button-danger" type="submit">Жою</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <div class="section-head"><div><p class="eyebrow">КӨРЕРМЕН ПІКІРІ</p><h2>Рейтинг және пікірлер</h2></div><span class="count"><%= reviews.length %> пікір</span></div>
+  <form class="review-form" id="reviewForm">
+    <label>Пайдаланушы аты<input name="username" required minlength="2" placeholder="Атыңыз"></label>
+    <label>Рейтинг<select name="rating" required><% for (let n = 10; n >= 0; n--) { %><option value="<%= n %>"><%= n %>/10</option><% } %></select></label>
+    <label class="full">Пікір<textarea name="comment" required minlength="2" maxlength="1000" rows="3" placeholder="Фильм туралы пікіріңді жаз..."></textarea></label>
+    <button class="button" type="submit">Пікір жіберу ↗</button>
+    <p id="reviewMessage" class="form-message"></p>
+  </form>
+  <div class="review-list">
+    <% if (reviews.length === 0) { %><p class="muted">Әзірге пікір жоқ. Бірінші болып пікір қалдыр!</p><% } %>
+    <% reviews.forEach(review => { %>
+      <article class="review-card"><div class="review-top"><b><%= review.userId?.username || "Қонақ" %></b><span class="rating">★ <%= review.rating %>/10</span></div><p><%= review.comment %></p><small><%= new Date(review.createdAt).toLocaleDateString("kk-KZ") %></small></article>
+    <% }) %>
+  </div>
+</section>
+<script>
+document.getElementById("reviewForm").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const form = new FormData(this);
+  const payload = Object.fromEntries(form.entries());
+  const message = document.getElementById("reviewMessage");
+  try {
+    const response = await fetch("/api/reviews/movie/<%= movie._id %>", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Қате пайда болды");
+    message.textContent = "Пікір сақталды! Бетті жаңартып көр.";
+    this.reset();
+    setTimeout(() => location.reload(), 700);
+  } catch (error) { message.textContent = error.message; }
+});
+</script>
+<%- include("partials/footer") %>

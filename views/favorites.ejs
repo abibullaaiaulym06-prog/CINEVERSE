@@ -1,0 +1,4 @@
+<%- include("partials/header", { title }) %>
+<section class="page-heading"><p class="eyebrow">CINEVERSE · ТАҢДАУЛЫЛАР</p><h1>Таңдаулы фильмдер</h1></section>
+<section class="admin-catalog"><div class="admin-movie-list"><% favorites.forEach(movie=>{%><article class="admin-movie-row"><a class="admin-thumb" href="/movies/<%=movie._id%>"><% if(movie.posterUrl){%><img src="<%=movie.posterUrl%>"><%}%></a><div class="admin-movie-info"><a class="admin-movie-title" href="/movies/<%=movie._id%>"><%=movie.title%></a><span><%=movie.releaseYear%> · ★ <%=movie.rating%>/10</span></div></article><%})%></section>
+<%- include("partials/footer") %>

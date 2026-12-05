@@ -1,0 +1,98 @@
+<%- include("partials/header", { title: "CINEVERSE — фильмдер каталогы" }) %>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">СІЗДІҢ КИНО ӘЛЕМІҢІЗ</p>
+    <h1>Келесі сүйікті<br><span>фильміңді тап.</span></h1>
+    <p class="muted">Фильмдерді зертте, жанр бойынша ізде және өз рейтингіңді қалдыр.</p>
+    <a class="button" href="/movies/new">Фильм қосу <span>↗</span></a>
+  </div>
+  <div class="hero-art">
+    <% const featuredMovie = movies.find(movie => movie.posterUrl); %>
+    <div class="hero-poster">
+      <% if (featuredMovie) { %>
+        <img src="<%= featuredMovie.posterUrl %>" alt="<%= featuredMovie.title %> постері">
+      <% } else { %>
+        <div class="poster-placeholder">CINE<br>VERSE</div>
+      <% } %>
+    </div>
+    <div class="hero-feature">
+      <span class="feature-kicker">КАТАЛОГТАҒЫ ҰСЫНЫС</span>
+      <% if (featuredMovie) { %>
+        <strong><%= featuredMovie.title %></strong>
+        <span class="feature-meta"><%= featuredMovie.releaseYear %> · <%= featuredMovie.duration %> мин</span>
+        <a href="/movies/<%= featuredMovie._id %>">Фильмді көру <span aria-hidden="true">↗</span></a>
+      <% } else { %>
+        <strong>Жаңа кино әлемі</strong>
+        <span class="feature-meta">Алғашқы фильміңді қос</span>
+        <a href="/movies/new">Фильм қосу <span aria-hidden="true">↗</span></a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="catalog">
+  <div class="section-head">
+    <div><p class="eyebrow">КАТАЛОГ</p><h2>Фильмдер топтамасы</h2></div>
+    <span class="count"><%= movies.length %> фильм</span>
+  </div>
+  <form class="filters" method="GET" action="/">
+    <input type="search" name="search" placeholder="Фильм атауын іздеу..." value="<%= search %>">
+    <select id="genreFilter" name="genre" onchange="this.form.submit()">
+      <option value="">Барлық жанр</option>
+      <% genres.forEach(genre => { %>
+        <option value="<%= genre._id %>" <%= String(selectedGenre) === String(genre._id) ? "selected" : "" %>><%= genre.name %></option>
+      <% }) %>
+    </select>
+    <button class="button" type="submit">Іздеу</button>
+    <a class="button button-ghost" href="/">Тазарту</a>
+  </form>
+
+  <% if (!search && !selectedGenre && genreRows.length) { %>
+    <div class="genre-shelves">
+      <% genreRows.forEach(row => { %>
+        <section class="genre-shelf" aria-label="<%= row.name %> фильмдері">
+          <div class="shelf-heading">
+            <div><p class="eyebrow">ТАҢДАУЛЫ ТОПТАМА</p><h2><%= row.name %></h2></div>
+            <a class="text-link" href="/?genre=<%= row._id %>">Барлығын көру <span>→</span></a>
+          </div>
+          <div class="shelf-track">
+            <% row.movies.forEach(movie => { %>
+              <article class="shelf-card">
+                <a class="shelf-poster" href="/movies/<%= movie._id %>">
+                  <% if (movie.posterUrl) { %><img src="<%= movie.posterUrl %>" alt="<%= movie.title %> постері" loading="lazy"><% } else { %><span>CINE<br>VERSE</span><% } %>
+                  <span class="shelf-rating">★ <%= Number(movie.rating).toFixed(1) %></span>
+                </a>
+                <a class="shelf-title" href="/movies/<%= movie._id %>"><%= movie.title %></a>
+                <span class="shelf-year"><%= movie.releaseYear %> · <%= movie.country %></span>
+              </article>
+            <% }) %>
+          </div>
+        </section>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <% if (movies.length === 0) { %>
+    <div class="empty"><div class="empty-icon">✦</div><h3>Әзірге фильм табылмады</h3><p>Іздеу шартын өзгертіп көр немесе жаңа фильм қос.</p></div>
+  <% } else if (search || selectedGenre) { %>
+    <div class="section-head search-results-heading"><div><p class="eyebrow">ІЗДЕУ НӘТИЖЕСІ</p><h2>Табылған фильмдер</h2></div><span class="count"><%= movies.length %> фильм</span></div>
+    <div class="movie-grid is-filtering">
+      <% movies.forEach((movie, i) => { %>
+        <article class="movie-card">
+          <a class="poster" href="/movies/<%= movie._id %>">
+            <% if (movie.posterUrl) { %><img src="<%= movie.posterUrl %>" alt="<%= movie.title %> постері"><% } else { %><div class="poster-placeholder">CINE<br>VERSE</div><% } %>
+            <span class="poster-index"><%= String(i + 1).padStart(2, "0") %></span>
+          </a>
+          <div class="movie-meta"><span><%= movie.releaseYear %></span><span class="rating">★ <%= Number(movie.rating).toFixed(1) %></span></div>
+          <h3><a href="/movies/<%= movie._id %>"><%= movie.title %></a></h3>
+          <div class="tags">
+            <% (movie.genreIds || []).forEach(g => { %><span><%= g.name %></span><% }) %>
+          </div>
+          <p class="card-description"><%= movie.description %></p>
+          <a class="text-link" href="/movies/<%= movie._id %>">Толығырақ <span>→</span></a>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+<%- include("partials/footer") %>

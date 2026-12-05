@@ -1,0 +1,24 @@
+<%- include("partials/header", { title }) %>
+<section class="page-heading">
+  <p class="eyebrow">КӨРЕРМЕН ПІКІРІ</p>
+  <h1>Пікірлер</h1>
+  <p class="muted">Фильмдерге қалдырылған көрермен бағалары мен пікірлері.</p>
+</section>
+
+<% if (reviews.length) { %>
+  <section class="review-list review-directory" aria-label="Барлық пікірлер">
+    <% reviews.forEach(review => { %>
+      <article class="review-card">
+        <div class="review-top">
+          <a href="/movies/<%= review.movieId?._id || '' %>"><b><%= review.movieId?.title || "Фильм өшірілген" %></b></a>
+          <span class="rating">★ <%= review.rating %>/10</span>
+        </div>
+        <p><%= review.comment %></p>
+        <small><%= review.userId?.username || "Қонақ" %> · <%= new Date(review.createdAt).toLocaleDateString("kk-KZ") %></small>
+      </article>
+    <% }) %>
+  </section>
+<% } else { %>
+  <div class="empty"><h2>Әзірге пікір жоқ</h2><p>Фильм бетіне кіріп, алғашқы пікірді қалдыр.</p><a class="button" href="/">Каталогты ашу <span>↗</span></a></div>
+<% } %>
+<%- include("partials/footer") %>

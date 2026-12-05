@@ -1,0 +1,10 @@
+const express = require("express");
+const Favorite = require("../models/Favorite");
+const auth = require("../middleware/auth");
+const mongoose = require("mongoose");
+const router = express.Router();
+router.use(auth);
+router.get("/", async (req,res,next)=>{try{const items=await Favorite.find({userId:req.user.id}).populate("movieId");res.json({success:true,status:200,favorites:items.map(x=>x.movieId).filter(Boolean)});}catch(e){next(e)}});
+router.post("/:movieId", async (req,res,next)=>{try{if(!mongoose.isValidObjectId(req.params.movieId))return res.status(400).json({success:false,status:400,error:"Bad Request",message:"Фильм ID дұрыс емес"});await Favorite.updateOne({userId:req.user.id,movieId:req.params.movieId},{$setOnInsert:{userId:req.user.id,movieId:req.params.movieId}}, {upsert:true});res.status(201).json({success:true,status:201,message:"Таңдаулыларға қосылды"});}catch(e){next(e)}});
+router.delete("/:movieId", async (req,res,next)=>{try{await Favorite.deleteOne({userId:req.user.id,movieId:req.params.movieId});res.json({success:true,status:200,message:"Таңдаулылардан алынды"});}catch(e){next(e)}});
+module.exports=router;

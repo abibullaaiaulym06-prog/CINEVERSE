@@ -1,0 +1,40 @@
+<%- include("partials/header", { title }) %>
+<section class="page-heading">
+  <p class="eyebrow">КАТАЛОГ БӨЛІМІ</p>
+  <h1><%= heading %></h1>
+  <p class="muted"><%= description %></p>
+</section>
+
+<% if (people.length) { %>
+  <section class="people-list" aria-label="<%= heading %>">
+    <% people.forEach(person => { %>
+      <article class="person-row">
+        <div class="person-portrait">
+          <span class="person-initial" aria-hidden="true"><%= person.fullName.charAt(0) %></span>
+          <% if (person.imageUrl) { %><img src="<%= person.imageUrl %>" alt="<%= person.fullName %>" loading="lazy" onerror="this.style.display='none'"><% } %>
+        </div>
+        <div class="person-content">
+          <div class="person-heading">
+            <h2><%= person.fullName %></h2>
+            <span><%= person.country || role %></span>
+          </div>
+          <% if (person.biography) { %><p class="person-bio"><%= person.biography %></p><% } %>
+          <% if (person.movies.length) { %>
+            <div class="person-filmography">
+              <span>Фильмдері</span>
+              <% person.movies.forEach(movie => { %>
+                <a href="/movies/<%= movie._id %>"><%= movie.title %></a>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <p class="person-bio">Фильмдері әлі қосылмаған.</p>
+          <% } %>
+        </div>
+        <span class="directory-count"><%= person.movies.length %> фильм</span>
+      </article>
+    <% }) %>
+  </section>
+<% } else { %>
+  <div class="empty"><h2>Әзірге <%= heading.toLowerCase() %> жоқ</h2><p>Мәліметтер фильмдер қосылғанда осында шығады.</p></div>
+<% } %>
+<%- include("partials/footer") %>

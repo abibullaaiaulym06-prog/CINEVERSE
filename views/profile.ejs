@@ -1,0 +1,5 @@
+<%- include("partials/header", { title }) %>
+<section class="page-heading"><p class="eyebrow">CINEVERSE · ЖЕКЕ КАБИНЕТ</p><h1><%= user.name %></h1></section>
+<section class="admin-stats"><div class="admin-stat"><span>Email</span><strong><%= user.email %></strong></div><div class="admin-stat"><span>Рөлі</span><strong><%= user.role %></strong></div><div class="admin-stat"><span>Тіркелген күні</span><strong><%= user.createdAt ? new Date(user.createdAt).toLocaleDateString("kk-KZ") : "—" %></strong></div><div class="admin-stat"><span>Соңғы кіру</span><strong><%= user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString("kk-KZ") : "—" %></strong></div></section>
+<section class="admin-catalog"><div class="section-head"><div><p class="eyebrow">ПІКІРЛЕР</p><h2>Қалдырған пікірлерім</h2></div><span class="count"><%= reviews.length %></span></div><div class="review-list"><% reviews.forEach(r=>{%><article class="review-card"><b><%= r.movieId?.title || "Фильм" %></b><p><%= r.comment %></p><span class="rating">★ <%= r.rating %>/10</span></article><%})%></div></section>
+<%- include("partials/footer") %>

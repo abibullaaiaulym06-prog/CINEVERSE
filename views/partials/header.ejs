@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || "CINEVERSE — фильмдер әлемі" %></title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/light-theme.css">
+  <link rel="stylesheet" href="/catalog-filters.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">CINE<span>VERSE</span></a>
+  <nav>
+    <a href="/">Басты бет</a>
+    <details class="nav-sections">
+      <summary>Бөлімдер</summary>
+      <div class="nav-menu">
+        <a href="/genres">Жанрлар</a>
+        <a href="/actors">Актерлер</a>
+        <a href="/directors">Режиссерлер</a>
+        <a href="/reviews">Пікірлер</a>
+        <% if (typeof currentUser !== "undefined" && currentUser) { %>
+          <% if (currentUser.role === "customer") { %><a href="/favorites">Таңдаулылар</a><% } %>
+          <a href="/profile">Жеке кабинет</a>
+          <% if (currentUser.role === "admin") { %><a href="/admin">Әкімші панелі</a><a href="/movies/new" class="nav-cta">+ Фильм қосу</a><% } %>
+          <form action="/api/logout" method="POST" style="display:inline"><button type="submit" class="nav-api">Шығу</button></form>
+        <% } else { %>
+          <a href="/login">Кіру</a>
+          <a href="/register" class="nav-cta">Тіркелу</a>
+        <% } %>
+        <a class="nav-api" href="/api">API <span aria-hidden="true">↗</span></a>
+      </div>
+    </details>
+  </nav>
+</header>
+<main class="container">

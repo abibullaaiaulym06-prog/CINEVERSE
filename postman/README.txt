@@ -1,0 +1,1 @@
+Postman Collection and Environment will be generated as JSON via the project scripts.

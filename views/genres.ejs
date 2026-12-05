@@ -1,0 +1,24 @@
+<%- include("partials/header", { title }) %>
+<section class="page-heading">
+  <p class="eyebrow">КАТАЛОГ БӨЛІМІ</p>
+  <h1>Жанрлар</h1>
+  <p class="muted">Ұнаған жанрды таңдап, сол жанрдағы фильмдерді аш.</p>
+</section>
+
+<% if (genres.length) { %>
+  <section class="directory-list" aria-label="Фильм жанрлары">
+    <% genres.forEach(genre => { %>
+      <a class="directory-row" href="/?genre=<%= genre._id %>">
+        <span class="directory-main">
+          <strong><%= genre.name %></strong>
+          <span><%= genre.description || "Жанр туралы сипаттама қосылмаған." %></span>
+        </span>
+        <span class="directory-count"><%= genre.movieCount %> фильм</span>
+        <span class="directory-arrow" aria-hidden="true">↗</span>
+      </a>
+    <% }) %>
+  </section>
+<% } else { %>
+  <div class="empty"><h2>Әзірге жанр жоқ</h2><p>Жанрлар фильм қосылғанда осында көрсетіледі.</p></div>
+<% } %>
+<%- include("partials/footer") %>

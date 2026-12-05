@@ -1,0 +1,17 @@
+<%- include("partials/header", { title: "Фильмді өзгерту — CINEVERSE" }) %>
+<section class="page-heading"><p class="eyebrow">ӘКІМШІ ПАНЕЛІ · ӨЗГЕРТУ</p><h1>Фильмді өзгерту</h1></section>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+<form class="form-panel" action="/movies/<%= movie._id %>/edit" method="POST">
+<div class="form-grid">
+<label>Фильм атауы *<input name="title" required maxlength="150" value="<%= movie.title %>"></label>
+<label>Шыққан жылы *<input name="releaseYear" type="number" min="1888" max="<%=new Date().getFullYear()%>" required value="<%= movie.releaseYear %>"></label>
+<label>Ұзақтығы *<input name="duration" type="number" min="1" required value="<%= movie.duration %>"></label>
+<label>Елі *<input name="country" required value="<%= movie.country %>"></label>
+<label>Рейтинг *<input name="rating" type="number" min="0" max="10" step="0.1" required value="<%= movie.rating %>"></label>
+<label>Постер URL<input name="posterUrl" type="url" value="<%= movie.posterUrl || '' %>"></label>
+<label class="full">Сипаттамасы *<textarea name="description" required minlength="5" rows="4"><%= movie.description %></textarea></label>
+<label>Жанрлар<select name="genreIds" multiple size="4"><% genres.forEach(g=>{%><option value="<%=g._id%>" <%= movie.genreIds?.some(x=>String(x._id||x)===String(g._id))?'selected':'' %>><%=g.name%></option><%})%></select></label>
+<label>Актерлер<select name="actorIds" multiple size="4"><% actors.forEach(a=>{%><option value="<%=a._id%>" <%= movie.actorIds?.some(x=>String(x._id||x)===String(a._id))?'selected':'' %>><%=a.fullName%></option><%})%></select></label>
+<label class="full">Режиссер<select name="directorId"><option value="">Таңдалмаған</option><% directors.forEach(d=>{%><option value="<%=d._id%>" <%= String(movie.directorId?._id||movie.directorId||'')===String(d._id)?'selected':'' %>><%=d.fullName%></option><%})%></select></label>
+</div><div class="form-actions"><a class="button button-ghost" href="/admin">Артқа</a><button class="button" type="submit">Сақтау ↗</button></div>
+</form><%- include("partials/footer") %>

@@ -1,0 +1,46 @@
+<%- include("partials/header", { title: "API — CINEVERSE" }) %>
+<section class="page-heading api-heading">
+  <p class="eyebrow">CINEVERSE · ӘЗІРЛЕУШІЛЕРГЕ</p>
+  <h1>Movie API</h1>
+  <p class="muted">Каталог деректеріне JSON арқылы қол жеткізіңіз.</p>
+</section>
+
+<section class="api-directory" aria-label="API endpoint-тері">
+  <a class="api-endpoint" href="/api/health">
+    <span class="api-method">GET</span><code>/api/health</code><span>Сервер күйі</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="api-endpoint" href="/api/movies">
+    <span class="api-method">GET</span><code>/api/movies</code><span>Фильмдер тізімі</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="api-endpoint" href="/api/movies?search=interstellar">
+    <span class="api-method">GET</span><code>/api/movies?search=interstellar</code><span>Фильм іздеу</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="api-endpoint" href="/api/genres">
+    <span class="api-method">GET</span><code>/api/genres</code><span>Жанрлар тізімі</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="api-endpoint" href="/api/actors">
+    <span class="api-method">GET</span><code>/api/actors</code><span>Актерлер тізімі</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="api-endpoint" href="/api/directors">
+    <span class="api-method">GET</span><code>/api/directors</code><span>Режиссерлер тізімі</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="api-endpoint" href="/api/not-found-demo">
+    <span class="api-method">404</span><code>/api/not-found-demo</code><span>Ресурс табылмады</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="api-endpoint" href="/api/bad-gateway-demo">
+    <span class="api-method">502</span><code>/api/bad-gateway-demo</code><span>Қосымша сервис дұрыс жауап бермеді</span><span class="api-arrow" aria-hidden="true">↗</span>
+  </a>
+</section>
+<section class="api-directory" aria-label="HTTP қателерді тексеру">
+  <a class="api-endpoint" href="/api/errors/400"><span class="api-method">400</span><code>Bad Request</code><span>Қате email немесе міндетті өріс</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/401"><span class="api-method">401</span><code>Unauthorized</code><span>JWT жоқ немесе жарамсыз</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/403"><span class="api-method">403</span><code>Forbidden</code><span>Customer admin операциясын жасайды</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/404"><span class="api-method">404</span><code>Not Found</code><span>Фильм немесе ресурс табылмады</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/409"><span class="api-method">409</span><code>Conflict</code><span>Email немесе фильм қайталанды</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/422"><span class="api-method">422</span><code>Unprocessable Content</code><span>Рейтинг немесе ұзақтық жарамсыз</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/429"><span class="api-method">429</span><code>Too Many Requests</code><span>4 сұраныстан кейін лимит</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/500"><span class="api-method">500</span><code>Internal Server Error</code><span>Қауіпсіз development тесті</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/502"><span class="api-method">502</span><code>Bad Gateway</code><span>Қосымша сервис дұрыс жауап бермеді</span><span class="api-arrow">↗</span></a>
+  <a class="api-endpoint" href="/api/errors/503"><span class="api-method">503</span><code>Service Unavailable</code><span>MongoDB немесе MySQL жоқ</span><span class="api-arrow">↗</span></a>
+</section>
+<%- include("partials/footer") %>

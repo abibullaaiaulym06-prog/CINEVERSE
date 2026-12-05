@@ -1,0 +1,85 @@
+<%- include("partials/header", { title }) %>
+<section class="admin-heading">
+  <div>
+    <p class="eyebrow">CINEVERSE · БАСҚАРУ</p>
+    <h1>Әкімші панелі</h1>
+    <p class="muted">Каталог жағдайы және фильмдерді басқару.</p>
+  </div>
+  <a class="button" href="/movies/new">+ Фильм қосу</a>
+</section>
+
+<section class="admin-stats" aria-label="Каталог статистикасы">
+  <div class="admin-stat"><span>Фильмдер</span><strong><%= stats.movieCount %></strong><small>Орташа рейтинг · ★ <%= stats.averageRating %></small></div>
+  <div class="admin-stat"><span>Жанрлар</span><strong><%= stats.genreCount %></strong><a href="/genres">Жанрларды ашу ↗</a></div>
+  <div class="admin-stat"><span>Актерлер</span><strong><%= stats.actorCount %></strong><a href="/actors">Актерлерді ашу ↗</a></div>
+  <div class="admin-stat"><span>Режиссерлер</span><strong><%= stats.directorCount %></strong><a href="/directors">Режиссерлерді ашу ↗</a></div>
+  <div class="admin-stat"><span>Пікірлер</span><strong><%= stats.reviewCount %></strong><a href="/reviews">Пікірлерді ашу ↗</a></div>
+</section>
+
+<% if (notice) { %><p class="admin-notice" role="status"><%= notice %></p><% } %>
+
+<section class="admin-tools">
+  <div class="section-head">
+    <div><p class="eyebrow">КАТАЛОГТЫ ТОЛЫҚТЫРУ</p><h2>Адам немесе пікір қосу</h2></div>
+  </div>
+  <div class="admin-form-grid">
+    <form class="admin-form" action="/admin/people" method="POST">
+      <h3>Актер / режиссер қосу</h3>
+      <label>Түрі<select name="role" required><option value="actor">Актер</option><option value="director">Режиссер</option></select></label>
+      <label>Аты-жөні<input name="fullName" required minlength="2" placeholder="Мысалы, Аружан Жазылбекова"></label>
+      <label>Елі<input name="country" placeholder="Қазақстан"></label>
+      <label>Портрет суретінің сілтемесі<input name="imageUrl" type="url" placeholder="https://..."></label>
+      <label>Қысқаша ақпарат<textarea name="biography" rows="2" placeholder="Өмірбаяны немесе сипаттамасы"></textarea></label>
+      <button class="button" type="submit">Қосу <span aria-hidden="true">↗</span></button>
+    </form>
+
+    <form class="admin-form" action="/admin/reviews" method="POST">
+      <h3>Пікір қосу</h3>
+      <label>Фильм<select name="movieId" required><option value="">Фильмді таңдаңыз</option><% allMovies.forEach(movie => { %><option value="<%= movie._id %>"><%= movie.title %> (<%= movie.releaseYear %>)</option><% }) %></select></label>
+      <label>Пайдаланушы аты<input name="username" required minlength="2" placeholder="Көрермен аты"></label>
+      <label>Бағасы<select name="rating" required><% for (let score = 10; score >= 0; score--) { %><option value="<%= score %>"><%= score %> / 10</option><% } %></select></label>
+      <label>Пікір<textarea name="comment" required minlength="2" maxlength="1000" rows="4" placeholder="Фильм туралы пікір..."></textarea></label>
+      <button class="button" type="submit">Пікірді сақтау <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+</section>
+
+<section class="admin-catalog">
+  <div class="section-head">
+    <div><p class="eyebrow">КАТАЛОГ</p><h2>Фильмдерді басқару</h2></div>
+    <span class="count"><%= movies.length %> жазба</span>
+  </div>
+  <% if (movies.length) { %>
+    <div class="admin-movie-list">
+      <% movies.forEach(movie => { %>
+        <article class="admin-movie-row">
+          <a class="admin-thumb" href="/movies/<%= movie._id %>">
+            <% if (movie.posterUrl) { %><img src="<%= movie.posterUrl %>" alt=""><% } else { %><span>C</span><% } %>
+          </a>
+          <div class="admin-movie-info">
+            <a class="admin-movie-title" href="/movies/<%= movie._id %>"><%= movie.title %></a>
+            <span><%= movie.releaseYear %> · ★ <%= Number(movie.rating).toFixed(1) %>/10 · <%= movie.country %></span>
+            <div class="tags"><% (movie.genreIds || []).forEach(genre => { %><span><%= genre.name %></span><% }) %></div>
+          </div>
+          <div class="admin-movie-actions">
+            <a class="button button-ghost" href="/movies/<%= movie._id %>">Ашу</a>
+            <a class="button button-ghost" href="/movies/<%= movie._id %>/edit">Өзгерту</a>
+            <form action="/movies/<%= movie._id %>/delete" method="POST" onsubmit="return confirm('«<%= movie.title %>» фильмін жоюға сенімдісің бе?')">
+              <button class="button button-danger" type="submit">Жою</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty"><h2>Каталог бос</h2><p>Бірінші фильмді қосып баста.</p><a class="button" href="/movies/new">Фильм қосу <span>↗</span></a></div>
+  <% } %>
+  <% if (pageCount > 1) { %>
+    <nav class="admin-pagination" aria-label="Фильмдер беттері">
+      <% if (page > 1) { %><a class="button button-ghost" href="/admin?page=<%= page - 1 %>">← Артқа</a><% } else { %><span class="button button-ghost is-disabled" aria-disabled="true">← Артқа</span><% } %>
+      <span><%= page %> / <%= pageCount %> бет</span>
+      <% if (page < pageCount) { %><a class="button button-ghost" href="/admin?page=<%= page + 1 %>">Алға →</a><% } else { %><span class="button button-ghost is-disabled" aria-disabled="true">Алға →</span><% } %>
+    </nav>
+  <% } %>
+</section>
+<%- include("partials/footer") %>
